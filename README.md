@@ -65,7 +65,7 @@
   </a>
 </p>
 
-<!-- After the Generate contribution snake workflow succeeds, remove the comment markers around this section.
+
 
 <h2>🐍 Contribution Snake</h2>
 
@@ -74,8 +74,6 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gauridhingra03/gauridhingra03/profile-assets/snake.svg" />
   <img width="100%" src="https://raw.githubusercontent.com/gauridhingra03/gauridhingra03/profile-assets/snake.svg" alt="Animated snake moving across Gauri's GitHub contributions" />
 </picture>
-
--->
 
 <h2>🌐 Connect With Me</h2>
 
