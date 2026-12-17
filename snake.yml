@@ -1,0 +1,38 @@
+name: Generate contribution snake
+
+on:
+  push:
+    paths:
+      - .github/workflows/snake.yml
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: profile-contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Draw the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=%23A21CAF&color_dots=%23F5E8FF,%23E9C6FC,%23D994F6,%23B649D1,%238219A2
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23F472B6&color_dots=%23261E35,%234D2C6B,%237C399E,%23AC4DBD,%23E37DD6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish SVGs to the profile-assets branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: profile-assets
+          publish_dir: ./dist
+          keep_files: true
+          enable_jekyll: true
